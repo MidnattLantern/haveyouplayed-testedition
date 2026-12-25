@@ -44,3 +44,12 @@ This tool came pre-installed when initializing React + TS bundled with Vite.
 This tool was chosen as it can perform E2E tests when performing a git push. With this secure extra layer, flawed and buggy code are significantly less likely to hit production.
 
 The run-tests are currently only set to perform tests at main branch. If you want to perform tests in any other branch, you may add them to the list at .github/workflows/run-tests.yml under `branches:`
+
+## Other
+
+### Vitest run disabled
+Running Vitest even if you don't intend to test with Vitest is supposedly encouraged, but the test will fail if there are no test files. The following yml snipped has been removed:
+```yml
+      - name: Run Vitest
+        run: npm test -- --run
+```
