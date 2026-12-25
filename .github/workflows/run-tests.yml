@@ -1,0 +1,28 @@
+name: Run tests on push
+
+on:
+  push:
+    branches:
+      - main
+      
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 'latest'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Cypress
+        uses: cypress-io/github-actions@v7
+        with:
+          build: npm run build
+          start: npm run preview
+          wait-on: 'http://localhost:4173'
