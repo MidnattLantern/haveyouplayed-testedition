@@ -22,7 +22,9 @@ With the risk of doing redundant work, more tests than probably necessary are wr
 This part cover the user flow from accessing the nav-bar, to clicking a link-destination, then finally getting sent to that destination. This test take into consideration phone users who may not want the nav-bar to take up valuable space unless they need to perform a navigation, as well as users who use keyboards to navigate.
 
 ### Contact formfield
- 
+This part cover the user flow of filling the contact formfield. It takes users into consideration who don't fill the form correctly and blocks the submittion with error messages.
+
+As of writing this, only one error message at a time is shown.
 
 ## Testing tool (Cypress)
 This repository use Cypress to perform E2E tests
