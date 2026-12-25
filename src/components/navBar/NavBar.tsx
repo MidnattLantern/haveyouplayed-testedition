@@ -18,7 +18,7 @@ function NavBar() {
     return (
         <>
             <header className={`${Styles.container} ${showNavBar ? undefined : Styles.containerNoEvents}`} onClick={showNavBar ? handleHideNavBar : undefined}>
-                <button onClick={handleToggleShowNavBar} className={`${Styles.toggleNavBarButton} ${showNavBar ? Styles.expandedNavBarButton : ""}`}>
+                <button onClick={handleToggleShowNavBar} className={`${Styles.toggleNavBarButton} ${showNavBar ? Styles.expandedNavBarButton : ""}`} data-cy="toggle-navbar-btn">
                     <h1>
                         <Logo aria-label="Have you played logo" className={Styles.logoAppearance}/>
                         <span className={Styles.logoA11y}>Have you played</span>
@@ -30,9 +30,9 @@ function NavBar() {
                         <Logo aria-label='Have you played logo' className={Styles.logoAppearance}/>
                         <span className={Styles.logoA11y}>Have you played</span>
                     </a>
-                    <a href='#home-about'>Home & About</a>
-                    <a href='#library'>Library</a>
-                    <a href='#contact'>Contact</a>
+                    <a href='#home-about' data-cy="link-to-home-about">Home & About</a>
+                    <a href='#library' data-cy="link-to-library">Library</a>
+                    <a href='#contact' data-cy="link-to-contact">Contact</a>
                 </nav>
             </header>
         </>
