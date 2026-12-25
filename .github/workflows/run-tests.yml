@@ -26,6 +26,7 @@ jobs:
           build: npm run build
           start: npm run preview
           wait-on: 'http://localhost:4173'
+          config: baseUrl=http://localhost:4173
 
       - name: Run Vitest
         run: npm test -- --run
