@@ -19,6 +19,8 @@ This project mainly covers two user flows: Accessing the nav-bar to navigate acr
 ### Accessing and using the nav-bar
 With the risk of doing redundant work, more tests than probably necessary are written mainly to have fun and get comfortable with the craft.
 
+This part cover the user flow from accessing the nav-bar, to clicking a link-destination, then finally getting sent to that destination. This test take into consideration phone users who may not want the nav-bar to take up valuable space unless they need to perform a navigation, as well as users who use keyboards to navigate.
+
 ### Contact formfield
 
 ## Testing tool (Cypress)

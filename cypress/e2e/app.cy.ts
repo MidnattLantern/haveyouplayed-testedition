@@ -2,7 +2,7 @@
 
 const slideAnimationDuration = 500
 
-describe('User flow: accessing and using the nav-bar (phone) to navigate across the page', () => {
+describe('User flow 1a: accessing and using the nav-bar (phone) to navigate across the page', () => {
   it('NavBar toggle button is set to hide, and the link to "Library" within the NavBar is not visible', () => {
     cy.viewport(375, 800)
     cy.visit('/')
@@ -106,6 +106,26 @@ describe('User flow: accessing and using the nav-bar (phone) to navigate across 
     cy.wait(slideAnimationDuration)
 
     cy.get('[data-cy="toggle-navbar-btn"]').click()
+    cy.wait(slideAnimationDuration)
+
+    cy.get('[data-cy="link-to-library"]').focus()
+    cy.get('[data-cy="link-to-library"]').click()
+
+    cy.hash().should('eq', '#library')
+    cy.get('#library').should(($libraryHeaderDom) => {
+      const { top, bottom } = $libraryHeaderDom[0].getBoundingClientRect()
+      const wh = Cypress.config('viewportHeight')
+
+      expect(top, 'top edge').to.be.lessThan(wh)
+      expect(bottom, 'bottom edge').to.be.greaterThan(0)
+    })
+  })
+})
+
+describe('User flow 1b: accessing and using the nav-bar (desktop) to navigate across the page', () => {
+  it('User reach the "Library" and clicking redirects the user to the library section of the page, where the string "Library" is visible on the screen', () => {
+    cy.viewport(1024, 800)
+    cy.visit('/')
     cy.wait(slideAnimationDuration)
 
     cy.get('[data-cy="link-to-library"]').focus()
