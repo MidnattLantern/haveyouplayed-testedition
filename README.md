@@ -17,6 +17,7 @@ Prerequisites that you have Cypress installed on your machine.
 This project mainly covers two user flows: Accessing the nav-bar to navigate across the page; Filling a contact formfield.
 
 ### Accessing and using the nav-bar
+With the risk of doing redundant work, more tests than probably necessary are written mainly to have fun and get comfortable with the craft.
 
 ### Contact formfield
 
