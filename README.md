@@ -6,6 +6,13 @@ This is a forked repository of [Haveyouplayed](https://github.com/MidnattLantern
 
 Prerequisites that you have Cypress installed on your machine.
 
+## Table of contents:
+- [User flows](#user-flows)
+- [Testing tool (Cypress)](#testing-tool-cypress)
+- [QA tools](#qa-tools)
+- [AI disclosure](#ai-disclosure)
+- [Other](#other)
+
 ## User flows
 This project mainly covers two user flows: Accessing the nav-bar to navigate across the page; Filling a contact formfield.
 
@@ -45,11 +52,21 @@ This tool was chosen as it can perform E2E tests when performing a git push. Wit
 
 The run-tests are currently only set to perform tests at main branch. If you want to perform tests in any other branch, you may add them to the list at .github/workflows/run-tests.yml under `branches:`
 
+## AI disclosure
+My opinion about LLM:s is that they're great as lexicons/ lookup tools. It's a supplement to learning material, forums, documentations and old-fashioned google:ing. By asking the right questions, or using your code snippet as example, Claude can teach you three new things in seconds where traditional methods would teach you two new things within a timespan between minutes to days.
+
+The fewer visits to web-chatbots (such as Claude, or IDE-chatbots such as Copilot), the better. This gets easier as you master something.
+
+Claude's involvement cover part of writing the .yml file to support automatic Cypess tests, and how to support different localhost ports across machines (where local machine force port 5173 and Github force port 4173).
+
 ## Other
 
 ### Vitest run disabled
-Running Vitest even if you don't intend to test with Vitest is supposedly encouraged, but the test will fail if there are no test files. The following yml snipped has been removed:
+Vitest was installed as dev-dependency as a misconception that it's necessary for Cypress to run. This package is still installed in case you realise you want to write tests with Vitest in the future. Add this code snipped to run-tests.yml, but only if there are any test files to run, otherwise the Github pipeline will fail.
 ```yml
       - name: Run Vitest
         run: npm test -- --run
 ```
+
+### Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+The run-tests.yml file doesn't specify which test browser Cypress should use, but logs reveal it's using electron. If one day the pipeline fail because of an unsupported browser, consider looking into how to specify to use another, i.e `browser: chrome`.
