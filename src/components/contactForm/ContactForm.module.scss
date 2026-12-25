@@ -1,0 +1,104 @@
+.container {
+    margin: var(--common-gap);
+    text-align: center;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        margin-top: var(--common-text-gap);
+        gap: var(--common-text-gap);
+    }
+
+    label {
+        display: flex;
+        flex-direction: column;
+    }
+
+    textarea {
+        border-radius: var(--common-gap);
+        border-bottom-right-radius: 0;
+    }
+
+    input {
+        height: 40px;
+        border-radius: var(--pillify);
+    }
+
+    textarea,
+    input {
+        width: auto;
+        padding-left: var(--common-text-gap);
+        padding-right: var(--common-text-gap);
+        background-color: var(--color-invisible);
+        border: 1px solid var(--color-primary);
+        color: var(--color-body);
+
+        &:hover {
+            outline: 1px solid var(--color-primary);
+            box-shadow: 0 0 10px var(--color-primary);
+        }
+
+        &:focus {
+            border-color: var(--color-secondary);
+            outline: 1px solid var(--color-secondary);
+            box-shadow: 0 0 10px var(--color-secondary);
+        }
+    }
+
+    input[type="submit"] {
+        background-color: var(--color-primary-transparent);
+        text-shadow: 0 2px 2px var(--color-surface);
+        font-size: 1.1rem;
+
+        &:focus {
+            border-color: var(--color-primary);
+            outline: 1px solid var(--color-primary);
+            box-shadow: 0 0 10px var(--color-primary);
+        }
+
+        &:active {
+            color: var(--color-primary);
+            border-color: var(--color-invisible);
+            box-shadow: inset 0 2px 5px var(--color-surface-transparent);
+            transform: translateY(2px);
+        }
+    }
+}
+
+.subtitle {
+    font-size: 1.8rem;
+}
+
+.pretendNote::before {
+    content: "* ";
+}
+
+.labelAndAlertWrapper {
+    display: flex;
+    flex-direction: row;
+}
+
+.inputLabel::after {
+    content: ":"
+}
+
+.inputAlert {
+    margin-left: var(--common-text-gap);
+    color: var(--color-alert);
+}
+
+.confirmationWrapper {
+    margin-top: var(--common-gap);
+
+    p {
+        display: flex;
+        justify-content: space-between;
+        margin: var(--common-text-gap);
+        border-bottom: 1px dotted var(--color-body-transparent);
+    }
+
+    .thankYouMessage {
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+}

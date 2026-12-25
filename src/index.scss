@@ -1,0 +1,112 @@
+* {
+	--color-surface: rgb(20, 20, 20);
+	--color-surface-transparent: rgba(20, 20, 20, 0.6);
+	--color-body: rgb(210, 210, 210);
+	--color-body-transparent: rgba(210, 210, 210, 0.5);
+	--color-pure-white: #fff;
+	--color-primary: #FF46CE;
+	--color-primary-transparent: #ff46ce80;
+	--color-secondary: #FFEF3B;
+	--color-secondary-transparent: #FFEF3B80;
+	--color-invisible: rgba(0,0,0,0);
+	--color-alert: rgb(250, 60, 90);
+
+	--font-theme: "Kanit", sans-serif;
+
+	--pillify: 100vmax;
+	--sidebar-width: 200px;
+	--common-gap: 15px;
+	--common-text-gap: 1.0rem;
+	--toggle-nav-bar-button-height: 70px;
+	--filter-summary-height: 40px;
+
+	box-sizing: border-box;
+	scroll-behavior: smooth;
+}
+
+#root {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	background: var(--color-surface);
+}
+
+main {
+	max-width: 600px;
+}
+
+p,
+span,
+h1,
+h2,
+h3,
+h4,
+a,
+li,
+input,
+textarea,
+summary {
+	margin: 0;
+	color: var(--color-body);
+	font-family: var(--font-theme);
+	font-style: italic;
+	text-decoration: none;
+}
+
+h1 {
+	height: 30px;
+	margin-left: 30px;
+}
+
+h2 {
+	border-top: 1px dotted var(--color-primary-transparent);
+}
+
+input[type="checkbox"] {
+	min-width: 30px;
+	min-height: 30px;
+	cursor: pointer;
+}
+
+footer {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	padding: var(--common-gap);
+	padding-bottom: 100px; // space for open / close navbar at phone
+	background-color: var(--color-primary-transparent);
+	gap: var(--common-text-gap);
+
+	span {
+		color: var(--color-body);
+		text-shadow: 0 2px 2px var(--color-surface);
+	}
+
+	a:hover {
+		color: var(--color-primary);
+	}
+}
+
+@media screen and (min-width: 1024px) {
+	main {
+		max-width: 1000px;
+		margin-left: calc(var(--sidebar-width) + var(--common-gap));
+		margin-right: calc(var(--sidebar-width) + var(--common-gap));
+	}
+
+	footer {
+		flex-direction: row;
+		padding-bottom: var(--common-gap);
+	}
+}

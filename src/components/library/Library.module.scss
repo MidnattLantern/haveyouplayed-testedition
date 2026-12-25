@@ -1,0 +1,111 @@
+.filterContainer {
+    position: relative;
+    margin: var(--common-gap);
+    padding: var(--common-gap);
+    background-color: var(--color-secondary);
+
+    summary {
+        font-size: 1.5rem;
+        color: var(--color-surface);
+        height: var(--filter-summary-height);
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &:focus {
+            outline: 2px solid var(--color-surface);
+        }
+    }
+
+    span, h3 {
+        color: var(--color-surface);
+        font-weight: 600;
+    }
+
+    span {
+        font-size: 1.1rem;
+    }
+
+    h3 {
+        font-size: 2.0rem;
+    }
+}
+
+.libraryContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--common-gap);
+    margin: var(--common-gap);
+}
+
+.filterOptionsWrapper {
+    display: flex;
+    flex-direction: column;
+
+    section {
+        display: flex;
+        flex-direction: column;
+        margin-top: calc(var(--filter-summary-height) + var(--common-gap));
+        gap: var(--common-gap);
+    }
+
+    label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-left: var(--common-gap);
+        padding-right: var(--common-gap);
+    }
+
+    input {
+        accent-color: var(--color-surface);
+    }
+}
+
+.clearFilterButton {
+    position: absolute;
+    top: calc(var(--filter-summary-height) + (var(--common-gap) * 2));
+    padding: 5px;
+    padding-left: var(--common-gap);
+    padding-right: var(--common-gap);
+    border-radius: var(--pillify);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-secondary);
+    font-family: var(--font-theme);
+    font-size: 1.1rem;
+    color: var(--color-pure-white);
+
+    &:hover {
+        cursor: pointer;
+        color: var(--color-primary);
+    }
+
+    &:focus {
+        outline: 2px solid var(--color-surface);
+        color: var(--color-primary);
+    }
+
+    &:active {
+        transform: translateY(2px);
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .libraryContainer {
+        display: grid;
+        grid-template-columns: auto auto;
+    }
+
+    .filterOptionsWrapper {
+        flex-direction: row;
+        justify-content: space-between;
+
+        section {
+            display: flex;
+            width: 100%;
+            padding: var(--common-gap);
+        }
+    }
+}

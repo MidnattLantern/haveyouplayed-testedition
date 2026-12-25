@@ -1,0 +1,38 @@
+// non-modular SCSS are exclusive for complex SVG:s
+
+@keyframes primary-slide-in {
+    from {transform: translateX(20%);}
+    to {transform: translateX(0);}
+}
+
+@keyframes secondary-slide-in {
+    from {transform: translateX(-20%);}
+    to {transform: translateX(0);}
+}
+
+#bannerBody {
+    fill: var(--color-pure-white);
+}
+
+#bannerPrimary {
+    fill: var(--color-primary);
+    animation: primary-slide-in 20s ease-out;
+}
+
+#bannerSecondary {
+    fill: var(--color-secondary);
+    animation: secondary-slide-in 20s ease-out;
+}
+
+#bannerText {
+    fill: var(--color-surface);
+    font-size: 12rem;
+    font-family: var(--font-theme);
+    font-style: italic;
+    font-weight: 600;
+    text-shadow:
+        -2px -2px 0 var(--color-pure-white),
+        2px -2px 0 var(--color-pure-white),
+        -2px  2px 0 var(--color-pure-white),
+        2px  2px 0 var(--color-pure-white);
+}

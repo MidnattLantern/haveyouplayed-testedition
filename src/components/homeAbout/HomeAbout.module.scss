@@ -1,0 +1,13 @@
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.aboutParagraph {
+    padding: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border-top: 2px dashed var(--color-primary);
+    border-bottom: 2px dashed var(--color-primary);
+    font-size: 1.2rem;
+}
