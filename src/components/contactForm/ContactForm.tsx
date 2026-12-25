@@ -27,9 +27,9 @@ function ContactForm() {
         setDraft(prev => {return {...prev, [name]: value}})
     }
 
-        function handleTrimPhone() {
-            setDraft(prev => {return {...prev, phone: prev.phone.replace(/[\s\-().]/g, "")}})
-        }
+    function handleTrimPhone() {
+        setDraft(prev => {return {...prev, phone: prev.phone.replace(/[\s\-().]/g, "")}})
+    }
 
     function handleSubmit(event: React.SubmitEvent) {
         event.preventDefault()
@@ -115,35 +115,35 @@ function ContactForm() {
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Name</span>
-                                <span className={Styles.inputAlert}>{draftError.name}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-name">{draftError.name}</span>
                             </div>
                             <input type="text" value={draft.name} name="name" onChange={handleSetDraft}/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Email</span>
-                                <span className={Styles.inputAlert}>{draftError.email}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-email">{draftError.email}</span>
                             </div>
                             <input type="email" value={draft.email} name="email" onChange={handleSetDraft} placeholder="example@domain.com"/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Phone (10 characters)</span>
-                                <span className={Styles.inputAlert}>{draftError.phone}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-phone">{draftError.phone}</span>
                             </div>
                             <input type="tel" value={draft.phone} name="phone" onChange={handleSetDraft} onBlur={handleTrimPhone} placeholder="0123456789"/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Subject</span>
-                                <span className={Styles.inputAlert}>{draftError.subject}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-subject">{draftError.subject}</span>
                             </div>
                             <input type="text" value={draft.subject} name="subject" onChange={handleSetDraft}/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Message</span>
-                                <span className={Styles.inputAlert}>{draftError.message}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-message">{draftError.message}</span>
                             </div>
                             <textarea value={draft.message} name="message" rows={5} onChange={handleSetDraft}/>
                         </label>
@@ -151,7 +151,7 @@ function ContactForm() {
                     </form>
                 ) : (
                     <div className={Styles.confirmationWrapper}>
-                        <p className={Styles.thankYouMessage}>Thank you for your message!</p>
+                        <p className={Styles.thankYouMessage} data-cy="thank-you-span">Thank you for your message!</p>
                         <p><span>Name:</span><span>{draft.name}</span></p>
                         <p><span>Email:</span><span>{draft.email}</span></p>
                         <p><span>Phone:</span><span>{draft.phone}</span></p>

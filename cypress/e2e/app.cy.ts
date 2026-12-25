@@ -2,7 +2,7 @@
 
 const slideAnimationDuration = 500
 
-describe('User flow 1a: accessing and using the nav-bar (phone) to navigate across the page', () => {
+describe('User flow 1a: Accessing and using the nav-bar (phone) to navigate across the page', () => {
   it('NavBar toggle button is set to hide, and the link to "Library" within the NavBar is not visible', () => {
     cy.viewport(375, 800)
     cy.visit('/')
@@ -122,7 +122,7 @@ describe('User flow 1a: accessing and using the nav-bar (phone) to navigate acro
   })
 })
 
-describe('User flow 1b: accessing and using the nav-bar (desktop) to navigate across the page', () => {
+describe('User flow 1b: Accessing and using the nav-bar (desktop) to navigate across the page', () => {
   it('User reach the "Library" and clicking redirects the user to the library section of the page, where the string "Library" is visible on the screen', () => {
     cy.viewport(1024, 800)
     cy.visit('/')
@@ -139,5 +139,15 @@ describe('User flow 1b: accessing and using the nav-bar (desktop) to navigate ac
       expect(top, 'top edge').to.be.lessThan(wh)
       expect(bottom, 'bottom edge').to.be.greaterThan(0)
     })
+  })
+})
+
+describe('User flow 2: Filling the contact form, expecting some action after hitting the submit button', () => {
+  it('Performing submit leaving a blank form-field, name alert with "Name may not be blank"', () => {
+    cy.visit('/')
+
+    cy.get('[type="submit"]').click()
+
+    cy.get('[data-cy="alert-name"]').should('have.text', 'Name may not be blank')
   })
 })
