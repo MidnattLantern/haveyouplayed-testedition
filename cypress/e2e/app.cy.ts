@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 const slideAnimationDuration = 500
+const gameCardSlug = 'hollow-knight:-silksong'
 
 describe('User flow 1a: Accessing and using the nav-bar (phone) to navigate across the page', () => {
   it('NavBar toggle button is set to hide, and the link to "Library" within the NavBar is not visible', () => {
@@ -233,5 +234,29 @@ describe('User flow 2: Filling the contact form, expecting some action after hit
     cy.get('[type="submit"]').click()
 
     cy.get('[data-cy="thank-you-span"]').should('have.text', 'Thank you for your message!')
+  })
+})
+
+describe('User flow 3: Expanding/ closing a game card', () => {
+  it('User clicks a game card, "Available on:" shows up in the DOM', () => {
+
+    cy.visit('/')
+
+    cy.get(`[data-cy="${gameCardSlug}"]`).click()
+    cy.get(`[data-cy="${gameCardSlug}-available-on-header"]`).should('have.text', 'Available on:')
+  })
+
+  it('User clicks a game card, then closes it, "Available on:" does not exist in the DOM', () => {
+
+    cy.visit('http://localhost:5173/')
+
+    const toggle = `[data-cy="${gameCardSlug}-toggle-read-more"]`
+    const header = `[data-cy="${gameCardSlug}-available-on-header"]`
+
+    cy.get(toggle).click('topLeft')
+    cy.get(header).should('exist')
+
+    cy.get(toggle).click('topLeft')
+    cy.get(header).should('not.exist')
   })
 })

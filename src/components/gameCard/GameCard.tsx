@@ -8,10 +8,11 @@ function GameCard({
     gameCardData: IGame
 }) {
     const [readMore, setReadMore] = useState<boolean>(false)
+    const dataCySlug = gameCardData.title.toLowerCase().replace(/\s+/g, '-')
 
     return (
         <>
-            <div className={`${Styles.container}`}>
+            <div className={`${Styles.container}`} data-cy={dataCySlug}>
                 <article className={Styles.gameCardContainer}>
                     {gameCardData.wallpaper ? (
                         <img src={gameCardData.wallpaper} alt={`Grayscaled and darkened version of ${gameCardData.title} wallpaper`} className={Styles.wallpaperAsBackground}/>
@@ -27,7 +28,7 @@ function GameCard({
                             <p>{`${gameCardData.description}`}</p>
                             <div className={Styles.genresAndPlatforms}>
                                 <div>
-                                    <h4>Available on:</h4>
+                                    <h4 data-cy={`${dataCySlug}-available-on-header`}>Available on:</h4>
                                     <ul>
                                         {gameCardData.platform.map((platformName, index) => (
                                             <li key={index}>{platformName}</li>
@@ -48,7 +49,7 @@ function GameCard({
                             <p className={Styles.gameDescription}>{`${gameCardData.description.slice(0, 150)}...`}<u>Read more</u></p>
                         </>)}
                 </article>
-                <button className={Styles.readMoreButton} onClick={() => {setReadMore(!readMore)}} aria-label="Show or hide detailed information">{readMore ? "Hide" : "Show"}</button>
+                <button className={Styles.readMoreButton} onClick={() => {setReadMore(!readMore)}} aria-label="Show or hide detailed information" data-cy={`${dataCySlug}-toggle-read-more`}>{readMore ? "Hide" : "Show"}</button>
             </div>
         </>
     )

@@ -26,6 +26,9 @@ This part cover the user flow of filling the contact formfield. It takes users i
 
 As of writing this, only one error message at a time is shown.
 
+### Expanding & closing game ard (bonus)
+I'm unsure if this counts as a "user flow", even if it does, it's very small and easy to implement. It's an important feature for the project. This part cover the user flow of showing full information when the user is interested. It's saving space and cogntive load by default and offer more information when requested.
+
 ## Testing tool (Cypress)
 This repository use Cypress to perform E2E tests
 
