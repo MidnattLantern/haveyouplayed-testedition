@@ -38,6 +38,9 @@ For more information about the added favorite system, read the [Other section](#
 
 This cover one collective of E2E tests about controlling how much content is displayed on the DOM
 
+### Filtering
+This part, like [expading/ closing a game card](#expanding-closing--favoring-game-card) also cover the user flow of controlling how much information should be displayed on the page. However, unlike that user flow which control how much content is displayed on one card, this control what cards should exist in the first place.
+
 ## Testing tool (Cypress)
 This repository use Cypress to perform E2E tests
 
@@ -73,7 +76,33 @@ The run-tests are currently only set to perform tests at main branch. If you wan
 I picked this QA tool because the deployment logs at Github looked like chinese to me, and learning how to use this tool would make that window less intimidating, as it offers something familiar to the logs for me to latch onto.
 
 ## The formfield bug
-One part of this project is to get familiar with AI tools. A big reason I picked this project is because of the prevalence of a bug so that I'd have something for any LLM to fix: From the [original repository](https://github.com/MidnattLantern/haveyouplayed), the formfield only showed one error message at a time. Copilot made a suggested solution by using the [Object.values()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) method. This method can store an array of returned properties. In this case, if any error message has a string, that means at least one input field were incorrectly filled, they all have to be a blank "" to pass.
+One part of this project is to get familiar with AI tools. A big reason I picked this project is because of the prevalence of a bug so that I'd have something for any LLM to fix: From the [original repository](https://github.com/MidnattLantern/haveyouplayed), the formfield only showed one error message at a time. Copilot made a suggested solution by using the [Object.values()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) method. This method can store an array of returned properties. In this case, if any error message has a string, that means at least one input field were incorrectly filled, they all have to be an empty string to pass.
+``` TypeScript
+// error objects
+Object.values({ // not OK
+  name: "invalid name",
+  email: "invalid email",
+  phone: "invalid phone",
+  subject: "invalid subject",
+  message: "invalid message"
+})
+
+Object.values({ // not OK
+  name: "",
+  email: "",
+  phone: "invalid phone",
+  subject: "",
+  message: ""
+})
+
+Object.values({ // OK
+  name: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: ""
+})
+```
 
 The original code stil exists on the [original repository](https://github.com/MidnattLantern/haveyouplayed). The problem was that early return statements hindered other formfiled checkers to ever be reached.
 
@@ -113,6 +142,6 @@ Vitest was installed as dev-dependency as a misconception that it's necessary fo
 The run-tests.yml file doesn't specify which test browser Cypress should use, but logs reveal it's using electron. If one day the pipeline fail because of an unsupported browser, consider looking into how to specify to use another, i.e `browser: chrome`.
 
 ### Favorite game card system
-Many tests are very similar to one another (i.e one testing the user input field, another the phone, a third the email. Do they cound as one or three?) I believed I needed something more to work with to reach five _unique_ E2E test, so I quickly added a favorite system that would expand a game card when loading the page if that title was stored in localstorage. This would give this user flow more weight.
+Many tests are very similar to one another (i.e one testing the user input field, another the phone, a third the email. Do they cound as one or three?) I believed I needed something more to work with to reach five _unique_ E2E test and group similar tests as one "collective", so I quickly added a favorite system that would expand a game card when loading the page if that title was stored in localstorage. This would also give this user flow more weight.
 
-The toggle favorite button is currently located on top of another button, competing with a high z-index value. Accessibility and best practices may be compromized/ flawed due to other priorities, but it's worth taking into consideration as a future feature.
+The toggle favorite button is currently located on top of another button, competing with a high css z-index value. Accessibility and best practices may be compromized/ flawed due to other priorities, but it's worth taking into consideration as a future feature/ improvement.

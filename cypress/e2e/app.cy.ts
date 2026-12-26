@@ -1,7 +1,8 @@
 /// <reference types="cypress" />
 
 const slideAnimationDuration = 500
-const gameCardSlug = 'hollow-knight:-silksong'
+const gameCardSlug = 'hollow-knight:-silksong' //use kebab-case and include characters such as :
+const genreFilterSlug = 'sandbox' // use kebab-case
 
 describe('User flow 1a: Accessing and using the nav-bar (phone) to navigate across the page', () => {
   it('NavBar toggle button is set to hide, and the link to "Library" within the NavBar is not visible', () => {
@@ -239,7 +240,6 @@ describe('User flow 2: Filling the contact form, expecting some action after hit
 
 describe('User flow 3: Expanding/ closing & favoring a game card', () => {
   it('User clicks a game card, "Available on:" shows up in the DOM', () => {
-
     cy.visit('/')
 
     cy.get(`[data-cy="${gameCardSlug}"]`).click()
@@ -247,7 +247,6 @@ describe('User flow 3: Expanding/ closing & favoring a game card', () => {
   })
 
   it('User clicks a game card, then closes it, "Available on:" does not exist in the DOM', () => {
-
     cy.visit('/')
 
     const toggle = `[data-cy="${gameCardSlug}-toggle-read-more"]`
@@ -261,7 +260,6 @@ describe('User flow 3: Expanding/ closing & favoring a game card', () => {
   })
 
   it('User clicks a game card, clicks "Add to favorites", reload the page and "Available on:" exists in the DOM without having to click the game card', () => {
-
     cy.visit('/')
 
     cy.get(`[data-cy="${gameCardSlug}"]`).click()
@@ -269,5 +267,21 @@ describe('User flow 3: Expanding/ closing & favoring a game card', () => {
 
     cy.reload()
     cy.get(`[data-cy="${gameCardSlug}-available-on-header"]`).should('have.text', 'Available on:')
+  })
+})
+
+describe('User flow 4: Filtering the library', () => {
+  it(`User expands the filter dropdown, checks the box for "${genreFilterSlug}", clicks the first game card from the list, which has "${genreFilterSlug}" underneath "Genre(s)"`, () => {
+
+    cy.visit('/')
+
+    cy.get('[data-cy="filter-dropdown-btn"]').click()
+    cy.get(`[data-cy="filter-${genreFilterSlug}"]`).click()
+
+    cy.get('[data-cy-array="toggle-read-more"]').eq(0).click()
+
+    cy.get('[data-cy-array="game-card"]').eq(0).within(() => {
+      cy.contains('[data-cy="genre-list"] li', genreFilterSlug, { matchCase: false}).should('be.visible')
+    })
   })
 })

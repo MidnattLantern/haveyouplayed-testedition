@@ -40,7 +40,7 @@ function GameCard({
 
     return (
         <>
-            <div className={`${Styles.container}`} data-cy={dataCySlug}>
+            <div className={`${Styles.container}`} data-cy={dataCySlug} data-cy-array="game-card">
                 <article className={Styles.gameCardContainer}>
                     {gameCardData.wallpaper ? (
                         <img src={gameCardData.wallpaper} alt={`Grayscaled and darkened version of ${gameCardData.title} wallpaper`} className={Styles.wallpaperAsBackground}/>
@@ -65,7 +65,7 @@ function GameCard({
                                 </div>
                                 <div>
                                     <h4>Genre(s):</h4>
-                                    <ul>
+                                    <ul data-cy="genre-list">
                                         {gameCardData.genre.map((genreName, index) => (
                                             <li key={index}>{genreName}</li>
                                         ))}
@@ -78,7 +78,7 @@ function GameCard({
                             <p className={Styles.gameDescription}>{`${gameCardData.description.slice(0, 150)}...`}<u>Read more</u></p>
                         </>)}
                 </article>
-                <button className={Styles.readMoreButton} onClick={() => {setReadMore(!readMore)}} aria-label="Show or hide detailed information" data-cy={`${dataCySlug}-toggle-read-more`}>{readMore ? "Hide" : "Show"}</button>
+                <button className={Styles.readMoreButton} onClick={() => {setReadMore(!readMore)}} aria-label="Show or hide detailed information" data-cy={`${dataCySlug}-toggle-read-more`} data-cy-array="toggle-read-more">{readMore ? "Hide" : "Show"}</button>
             </div>
         </>
     )
