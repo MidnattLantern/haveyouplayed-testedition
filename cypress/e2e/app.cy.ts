@@ -248,7 +248,7 @@ describe('User flow 3: Expanding/ closing a game card', () => {
 
   it('User clicks a game card, then closes it, "Available on:" does not exist in the DOM', () => {
 
-    cy.visit('http://localhost:5173/')
+    cy.visit('/')
 
     const toggle = `[data-cy="${gameCardSlug}-toggle-read-more"]`
     const header = `[data-cy="${gameCardSlug}-available-on-header"]`
