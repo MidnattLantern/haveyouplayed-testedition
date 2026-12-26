@@ -27,7 +27,7 @@ This cover one collective of E2E tests about performing navigations
 ### Contact formfield
 This part cover the user flow of filling the contact formfield. It takes users into consideration who don't fill the form correctly and blocks the submittion with error messages.
 
-This cover two collective of E2E tests:
+This cover two collectives of E2E tests:
 - invalid inputs with user feedback
 - valid inputs with user feedback
 
@@ -40,6 +40,8 @@ This cover one collective of E2E tests about controlling how much content is dis
 
 ### Filtering
 This part, like [expading/ closing a game card](#expanding-closing--favoring-game-card) also cover the user flow of controlling how much information should be displayed on the page. However, unlike that user flow which control how much content is displayed on one card, this control what cards should exist in the first place.
+
+This cover one collective of E2E tests about controlling what content should displayed on the DOM
 
 ## Testing tool (Cypress)
 This repository use Cypress to perform E2E tests

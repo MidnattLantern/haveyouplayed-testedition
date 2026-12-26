@@ -1,18 +1,15 @@
 /// <reference types="cypress" />
 
-const slideAnimationDuration = 500
-const gameCardSlug = 'hollow-knight:-silksong' //use kebab-case and include characters such as :
-const genreFilterName = '3D platformer'
-const platformFilterName = 'Steam for Windows'
-
 describe('User flow 1a: Accessing and using the nav-bar (phone) to navigate across the page', () => {
+  const slideAnimationDuration = 500
+
   it('NavBar toggle button is set to hide, and the link to "Library" within the NavBar is not visible', () => {
     cy.viewport(375, 800)
     cy.visit('/')
     cy.wait(slideAnimationDuration)
 
     // cy.get('[data-cy="link-to-library"]').should('be.visible') // faulty: Not visible on screen, it's positioned outside viewport (-100vw) so it should fail
-    cy.get('[data-cy="link-to-library"]').should(($linkDom) => { // Claude's solution, comparing a DOM's edge position to viewport
+    cy.get('[data-cy="link-to-library"]').should(($linkDom) => {
       const visibleArea = $linkDom[0].getBoundingClientRect()
       expect(visibleArea.right).to.be.at.most(0)
     })
@@ -74,6 +71,7 @@ describe('User flow 1a: Accessing and using the nav-bar (phone) to navigate acro
 })
 
 describe('User flow 1b: Accessing and using the nav-bar (desktop) to navigate across the page', () => {
+  const slideAnimationDuration = 500
   it('User reach the "Library" and clicking redirects the user to the library section of the page, where the string "Library" is visible on the screen', () => {
     cy.viewport(1024, 800)
     cy.visit('/')
@@ -215,6 +213,8 @@ describe('User flow 2: Filling the contact form, expecting some action after hit
 })
 
 describe('User flow 3: Expanding/ closing & favoring a game card', () => {
+  const gameCardSlug = 'hollow-knight:-silksong' //use kebab-case and include characters such as :
+
   it('User clicks a game card, "Available on:" shows up in the DOM', () => {
     cy.visit('/')
 
@@ -247,12 +247,13 @@ describe('User flow 3: Expanding/ closing & favoring a game card', () => {
 })
 
 describe('User flow 4: Filtering the library', () => {
+  const genreFilterName = '3D platformer'
+  const platformFilterName = 'Steam for Windows'
   it(`User expands the filter dropdown, checks the box for "${genreFilterName}", clicks the first game card from the list, which has "${genreFilterName}" underneath "Genre(s)"`, () => {
 
     cy.visit('/')
 
     cy.get('[data-cy="filter-dropdown-btn"]').click()
-    // cy.get(`[data-cy="filter-${genreFilterName}"]`).click()
     cy.get(`[name="${genreFilterName}"]`).click()
 
     cy.get('[data-cy-array="toggle-read-more"]').eq(0).click()
@@ -267,7 +268,6 @@ describe('User flow 4: Filtering the library', () => {
     cy.visit('/')
 
     cy.get('[data-cy="filter-dropdown-btn"]').click()
-    // cy.get(`[data-cy="filter-${platformFilterName}"]`).click()
     cy.get(`[name="${platformFilterName}"]`).click()
 
     cy.get('[data-cy-array="toggle-read-more"]').eq(0).click()
