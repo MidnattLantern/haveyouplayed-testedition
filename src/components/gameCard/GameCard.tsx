@@ -7,8 +7,36 @@ function GameCard({
 } : {
     gameCardData: IGame
 }) {
-    const [readMore, setReadMore] = useState<boolean>(false)
+    const [isFavorite, setIsFavorite] = useState<boolean>(() => {
+        const favorites: IGame[] = JSON.parse(localStorage.getItem("favorites") || "[]")
+        return favorites.some(game => game.title === gameCardData.title)
+    })
+    const [readMore, setReadMore] = useState<boolean>(isFavorite)
     const dataCySlug = gameCardData.title.toLowerCase().replace(/\s+/g, '-')
+
+    function addToFavorites() {
+        localStorage.setItem("favorites", JSON.stringify([...JSON.parse(localStorage.getItem("favorites") || "[]"), gameCardData]))
+    }
+
+    function removeFromFavorites() {
+        const favorites = JSON.parse(localStorage.getItem("favorites") || "[]")
+        const updatedFavorites = favorites.filter((game: IGame) => game.title !== gameCardData.title)
+        localStorage.setItem("favorites", JSON.stringify(updatedFavorites))
+    }
+
+    function toggleFavorite() {
+        const favorites = JSON.parse(localStorage.getItem("favorites") || "[]")
+        const isFavorite = favorites.some((game: IGame) => game.title === gameCardData.title)
+        if (isFavorite) {
+            removeFromFavorites()
+            setIsFavorite(false)
+            // setReadMore(false)
+        } else {
+            addToFavorites()
+            setIsFavorite(true)
+            // setReadMore(true)
+        }
+    }
 
     return (
         <>
@@ -44,6 +72,7 @@ function GameCard({
                                     </ul>
                                 </div>
                             </div>
+                            <button onClick={toggleFavorite} className={Styles.toggleFavoriteBtn}>{isFavorite ? "Remove from Favorites" : "Add to Favorites"}</button>
                             <span className={Styles.closeSpan}><u>Close</u></span>
                         </>) : (<>
                             <p className={Styles.gameDescription}>{`${gameCardData.description.slice(0, 150)}...`}<u>Read more</u></p>

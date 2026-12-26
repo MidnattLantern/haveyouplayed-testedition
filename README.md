@@ -10,6 +10,7 @@ Prerequisites that you have Cypress installed on your machine.
 - [User flows](#user-flows)
 - [Testing tool (Cypress)](#testing-tool-cypress)
 - [QA tools](#qa-tools)
+- [The formfield bug](#the-formfield-bug)
 - [AI disclosure](#ai-disclosure)
 - [Other](#other)
 
@@ -58,6 +59,8 @@ This tool came pre-installed when initializing React + TS bundled with Vite.
 This tool was chosen as it can perform E2E tests when performing a git push. With this secure extra layer, flawed and buggy code are significantly less likely to hit production.
 
 The run-tests are currently only set to perform tests at main branch. If you want to perform tests in any other branch, you may add them to the list at .github/workflows/run-tests.yml under `branches:`
+
+I picked this QA tool because the deployment logs at Github looked like chinese to me, and learning how to use this tool would make that window less intimidating, as it offers something familiar to the logs for me to latch onto.
 
 ## The formfield bug
 One part of this project is to get familiar with AI tools. A big reason I picked this project is because of the prevalence of a bug so that I'd have something for any LLM to fix: From the [original repository](https://github.com/MidnattLantern/haveyouplayed), the formfield only showed one error message at a time. Copilot made a suggested solution by using the [Object.values()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) method. This method can store an array of returned properties. In this case, if any error message has a string, that means at least one input field were incorrectly filled, they all have to be a blank "" to pass.
