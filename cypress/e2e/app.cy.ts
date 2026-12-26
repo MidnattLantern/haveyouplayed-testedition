@@ -237,7 +237,7 @@ describe('User flow 2: Filling the contact form, expecting some action after hit
   })
 })
 
-describe('User flow 3: Expanding/ closing a game card', () => {
+describe('User flow 3: Expanding/ closing & favoring a game card', () => {
   it('User clicks a game card, "Available on:" shows up in the DOM', () => {
 
     cy.visit('/')
@@ -258,5 +258,16 @@ describe('User flow 3: Expanding/ closing a game card', () => {
 
     cy.get(toggle).click('topLeft')
     cy.get(header).should('not.exist')
+  })
+
+  it('User clicks a game card, clicks "Add to favorites", reload the page and "Available on:" exists in the DOM without having to click the game card', () => {
+
+    cy.visit('/')
+
+    cy.get(`[data-cy="${gameCardSlug}"]`).click()
+    cy.get(`[data-cy="${gameCardSlug}-toggle-favorite"]`).click()
+
+    cy.reload()
+    cy.get(`[data-cy="${gameCardSlug}-available-on-header"]`).should('have.text', 'Available on:')
   })
 })

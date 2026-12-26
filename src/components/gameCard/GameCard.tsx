@@ -72,7 +72,7 @@ function GameCard({
                                     </ul>
                                 </div>
                             </div>
-                            <button onClick={toggleFavorite} className={Styles.toggleFavoriteBtn}>{isFavorite ? "Remove from Favorites" : "Add to Favorites"}</button>
+                            <button onClick={toggleFavorite} className={Styles.toggleFavoriteBtn} data-cy={`${dataCySlug}-toggle-favorite`}>{isFavorite ? "Remove from Favorites" : "Add to Favorites"}</button>
                             <span className={Styles.closeSpan}><u>Close</u></span>
                         </>) : (<>
                             <p className={Styles.gameDescription}>{`${gameCardData.description.slice(0, 150)}...`}<u>Read more</u></p>

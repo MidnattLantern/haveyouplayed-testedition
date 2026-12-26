@@ -22,11 +22,21 @@ With the risk of doing redundant work, more tests than probably necessary are wr
 
 This part cover the user flow from accessing the nav-bar, to clicking a link-destination, then finally getting sent to that destination. This test take into consideration phone users who may not want the nav-bar to take up valuable space unless they need to perform a navigation, as well as users who use keyboards to navigate.
 
+This cover one collective of E2E tests about performing navigations
+
 ### Contact formfield
 This part cover the user flow of filling the contact formfield. It takes users into consideration who don't fill the form correctly and blocks the submittion with error messages.
 
-### Expanding & closing game ard (bonus)
-I'm unsure if this counts as a "user flow", even if it does, it's very small and easy to implement. It's an important feature for the project. This part cover the user flow of showing full information when the user is interested. It's saving space and cogntive load by default and offer more information when requested.
+This cover two collective of E2E tests:
+- invalid inputs with user feedback
+- valid inputs with user feedback
+
+### Expanding/ closing & favoring game card
+This part cover the user flow of controlling how much information should be displayed on the page. Only information the user is interested in should be visible, this can be controlled via an expand button and a favorite button.
+
+For more information about the added favorite system, read the [Other section](#favorite-game-card-system).
+
+This cover one collective of E2E tests about controlling how much content is displayed on the DOM
 
 ## Testing tool (Cypress)
 This repository use Cypress to perform E2E tests
@@ -101,3 +111,8 @@ Vitest was installed as dev-dependency as a misconception that it's necessary fo
 
 ### Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
 The run-tests.yml file doesn't specify which test browser Cypress should use, but logs reveal it's using electron. If one day the pipeline fail because of an unsupported browser, consider looking into how to specify to use another, i.e `browser: chrome`.
+
+### Favorite game card system
+Many tests are very similar to one another (i.e one testing the user input field, another the phone, a third the email. Do they cound as one or three?) I believed I needed something more to work with to reach five _unique_ E2E test, so I quickly added a favorite system that would expand a game card when loading the page if that title was stored in localstorage. This would give this user flow more weight.
+
+The toggle favorite button is currently located on top of another button, competing with a high z-index value. Accessibility and best practices may be compromized/ flawed due to other priorities, but it's worth taking into consideration as a future feature.
