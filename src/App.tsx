@@ -1,4 +1,5 @@
 import ContactForm from './components/contactForm/ContactForm'
+// import ContactForm from './components/contactForm/OldContactForm' // use this one to break the tests
 import HomeAbout from './components/homeAbout/HomeAbout'
 import Library from './components/library/Library'
 import NavBar from './components/navBar/NavBar'

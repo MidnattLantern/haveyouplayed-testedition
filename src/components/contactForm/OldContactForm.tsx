@@ -1,9 +1,9 @@
-// This component demonstrate a revealed bug from Cypress
+// This legacy component demonstrate a revealed bug from Cypress
 import { useState } from "react"
 import Styles from "./ContactForm.module.scss"
 import type { IDraft, IDraftError } from "../../models"
 
-function ContactForm() {
+function OldContactForm() {
 
     const [draft, setDraft] = useState<IDraft>({
         name: "",
@@ -116,35 +116,35 @@ function ContactForm() {
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Name</span>
-                                <span className={Styles.inputAlert} data-cy="input-alert-name">{draftError.name}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-name">{draftError.name}</span>
                             </div>
                             <input type="text" value={draft.name} name="name" onChange={handleSetDraft}/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Email</span>
-                                <span className={Styles.inputAlert} data-cy="input-alert-email">{draftError.email}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-email">{draftError.email}</span>
                             </div>
                             <input type="email" value={draft.email} name="email" onChange={handleSetDraft} placeholder="example@domain.com"/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Phone (10 characters)</span>
-                                <span className={Styles.inputAlert} data-cy="input-alert-phone">{draftError.phone}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-phone">{draftError.phone}</span>
                             </div>
                             <input type="tel" value={draft.phone} name="phone" onChange={handleSetDraft} onBlur={handleTrimPhone} placeholder="0123456789"/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Subject</span>
-                                <span className={Styles.inputAlert} data-cy="input-alert-subject">{draftError.subject}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-subject">{draftError.subject}</span>
                             </div>
                             <input type="text" value={draft.subject} name="subject" onChange={handleSetDraft}/>
                         </label>
                         <label>
                             <div className={Styles.labelAndAlertWrapper}>
                                 <span className={Styles.inputLabel}>Message</span>
-                                <span className={Styles.inputAlert} data-cy="input-alert-message">{draftError.message}</span>
+                                <span className={Styles.inputAlert} data-cy="alert-message">{draftError.message}</span>
                             </div>
                             <textarea value={draft.message} name="message" rows={5} onChange={handleSetDraft}/>
                         </label>
@@ -166,4 +166,4 @@ function ContactForm() {
     )
 }
 
-export default ContactForm
+export default OldContactForm

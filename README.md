@@ -104,7 +104,28 @@ Object.values({ // OK
 })
 ```
 
-The original code stil exists on the [original repository](https://github.com/MidnattLantern/haveyouplayed). The problem was that early return statements hindered other formfiled checkers to ever be reached.
+The original code exist as `OldContactForm.tsx`. You can try it by switching which component to use in App.tsx:
+``` TypeScript
+// import ContactForm from './components/contactForm/ContactForm'
+import ContactForm from './components/contactForm/OldContactForm' // use this one to break the tests
+
+function App() {
+
+  return (
+    <ContactForm/>
+  )
+}
+```
+
+The problem was that early return statements hindered other formfiled checkers to ever be reached.
+
+The E2E tests are designed around the updated error handler in mind, however, if you try to run the tests using the legacy contact form, you'll get red asserts flagging unmatched text-strings, such as:
+
+**! AssertionError**
+
+**Timed out retrying after 4000ms: expected '<span._inputAlert_jlefm_77>' to have text 'Email may not be blank', but the text was ''**
+
+Again, the legacy's early returns prevent said error messages from being written.
 
 ## AI disclosure
 My opinion about LLM:s is that they're great as lexicons/ lookup tools. It's a supplement to learning material, forums, documentations and old-fashioned google:ing. By asking the right questions, or using your code snippet as example, Claude can teach you three new things in seconds where traditional methods would teach you two new things within a timespan between minutes to days. Copilot introduced me to [Object.values()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) for the first time.
