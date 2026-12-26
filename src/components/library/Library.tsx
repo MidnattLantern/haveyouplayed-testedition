@@ -98,59 +98,59 @@ function Library() {
                         <h3>By genre</h3>
                         <label>
                             <span>Action</span>
-                            <input type="checkbox" name={"Action"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Action")} data-cy="filter-action"/>
+                            <input type="checkbox" name={"Action"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Action")}/>
                         </label>
                         <label>
                             <span>Adventure</span>
-                            <input type="checkbox" name={"Adventure"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Adventure")} data-cy="filter-adventure"/>
+                            <input type="checkbox" name={"Adventure"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Adventure")}/>
                         </label>
                         <label>
                             <span>Open world</span>
-                            <input type="checkbox" name={"Open world"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Open world")}  data-cy="filter-open-world"/>
+                            <input type="checkbox" name={"Open world"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Open world")}/>
                         </label>
                         <label>
                             <span>Puzzle</span>
-                            <input type="checkbox" name={"Puzzle"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Puzzle")} data-cy="filter-puzzle"/>
+                            <input type="checkbox" name={"Puzzle"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Puzzle")}/>
                         </label>
                         <label>
                             <span>Metroidvania</span>
-                            <input type="checkbox" name={"Metroidvania"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Metroidvania")} data-cy="filter-metroidvania"/>
+                            <input type="checkbox" name={"Metroidvania"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Metroidvania")}/>
                         </label>
                         <label>
                             <span>Horror</span>
-                            <input type="checkbox" name={"Horror"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Horror")} data-cy="filter-horror"/>
+                            <input type="checkbox" name={"Horror"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Horror")}/>
                         </label>
                         <label>
                             <span>3D platformer</span>
-                            <input type="checkbox" name={"3D platformer"} onChange={handleSetGenreFilter} checked={genreFilters.includes("3D platformer")} data-cy="filter-3d-platformer"/>
+                            <input type="checkbox" name={"3D platformer"} onChange={handleSetGenreFilter} checked={genreFilters.includes("3D platformer")}/>
                         </label>
                         <label>
                             <span>Souls-like</span>
-                            <input type="checkbox" name={"Souls-like"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Souls-like")} data-cy="filter-souls-like"/>
+                            <input type="checkbox" name={"Souls-like"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Souls-like")}/>
                         </label>
                         <label>
                             <span>Strategy</span>
-                            <input type="checkbox" name={"Strategy"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Strategy")} data-cy="filter-strategy"/>
+                            <input type="checkbox" name={"Strategy"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Strategy")}/>
                         </label>
                         <label>
                             <span>Role-play</span>
-                            <input type="checkbox" name={"Role-play"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Role-play")} data-cy="filter-role-play"/>
+                            <input type="checkbox" name={"Role-play"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Role-play")}/>
                         </label>
                         <label>
                             <span>Shooter</span>
-                            <input type="checkbox" name={"Shooter"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Shooter")} data-cy="filter-shooter"/>
+                            <input type="checkbox" name={"Shooter"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Shooter")}/>
                         </label>
                         <label>
                             <span>Sandbox</span>
-                            <input type="checkbox" name={"Sandbox"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Sandbox")} data-cy="filter-sandbox"/>
+                            <input type="checkbox" name={"Sandbox"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Sandbox")}/>
                         </label>
                         <label>
                             <span>Rouge-like</span>
-                            <input type="checkbox" name={"Rouge-like"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Rouge-like")} data-cy="filter-rouge-like"/>
+                            <input type="checkbox" name={"Rouge-like"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Rouge-like")}/>
                         </label>
                         <label>
                             <span>Multiplayer</span>
-                            <input type="checkbox" name={"Multiplayer"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Multiplayer")} data-cy="filter-multiplayer"/>
+                            <input type="checkbox" name={"Multiplayer"} onChange={handleSetGenreFilter} checked={genreFilters.includes("Multiplayer")}/>
                         </label>
                     </section>
                 </div>

@@ -2,7 +2,8 @@
 
 const slideAnimationDuration = 500
 const gameCardSlug = 'hollow-knight:-silksong' //use kebab-case and include characters such as :
-const genreFilterSlug = 'sandbox' // use kebab-case
+const genreFilterName = '3D platformer'
+const platformFilterName = 'Steam for Windows'
 
 describe('User flow 1a: Accessing and using the nav-bar (phone) to navigate across the page', () => {
   it('NavBar toggle button is set to hide, and the link to "Library" within the NavBar is not visible', () => {
@@ -271,17 +272,33 @@ describe('User flow 3: Expanding/ closing & favoring a game card', () => {
 })
 
 describe('User flow 4: Filtering the library', () => {
-  it(`User expands the filter dropdown, checks the box for "${genreFilterSlug}", clicks the first game card from the list, which has "${genreFilterSlug}" underneath "Genre(s)"`, () => {
+  it(`User expands the filter dropdown, checks the box for "${genreFilterName}", clicks the first game card from the list, which has "${genreFilterName}" underneath "Genre(s)"`, () => {
 
     cy.visit('/')
 
     cy.get('[data-cy="filter-dropdown-btn"]').click()
-    cy.get(`[data-cy="filter-${genreFilterSlug}"]`).click()
+    // cy.get(`[data-cy="filter-${genreFilterName}"]`).click()
+    cy.get(`[name="${genreFilterName}"]`).click()
 
     cy.get('[data-cy-array="toggle-read-more"]').eq(0).click()
 
     cy.get('[data-cy-array="game-card"]').eq(0).within(() => {
-      cy.contains('[data-cy="genre-list"] li', genreFilterSlug, { matchCase: false}).should('be.visible')
+      cy.contains('[data-cy="genre-list"] li', genreFilterName, { matchCase: false}).should('be.visible')
+    })
+  })
+
+  it(`User expands the filter dropdown, checks the box for "${platformFilterName}", clicks the first game card from the list, which has "${platformFilterName}" underneath "Platform(s)"`, () => {
+
+    cy.visit('/')
+
+    cy.get('[data-cy="filter-dropdown-btn"]').click()
+    // cy.get(`[data-cy="filter-${platformFilterName}"]`).click()
+    cy.get(`[name="${platformFilterName}"]`).click()
+
+    cy.get('[data-cy-array="toggle-read-more"]').eq(0).click()
+
+    cy.get('[data-cy-array="game-card"]').eq(0).within(() => {
+      cy.contains('[data-cy="platform-list"] li', platformFilterName, { matchCase: false}).should('be.visible')
     })
   })
 })

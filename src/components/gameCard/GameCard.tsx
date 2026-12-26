@@ -30,11 +30,9 @@ function GameCard({
         if (isFavorite) {
             removeFromFavorites()
             setIsFavorite(false)
-            // setReadMore(false)
         } else {
             addToFavorites()
             setIsFavorite(true)
-            // setReadMore(true)
         }
     }
 
@@ -57,7 +55,7 @@ function GameCard({
                             <div className={Styles.genresAndPlatforms}>
                                 <div>
                                     <h4 data-cy={`${dataCySlug}-available-on-header`}>Available on:</h4>
-                                    <ul>
+                                    <ul data-cy="platform-list">
                                         {gameCardData.platform.map((platformName, index) => (
                                             <li key={index}>{platformName}</li>
                                         ))}
