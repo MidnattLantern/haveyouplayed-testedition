@@ -36,72 +36,49 @@ function ContactForm() {
 
         function validate() {
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-            if (draft.name.length === 0) {
-                setDraftError(prev => {return {...prev, name: "Name may not be blank"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, name: ""}})
+            const errors: IDraftError = {
+                name: "",
+                email: "",
+                phone: "",
+                subject: "",
+                message: ""
             }
+
+            if (draft.name.length === 0) {
+                errors.name = "Name may not be blank"
+            } 
 
             if (draft.email.length === 0) {
-                setDraftError(prev => {return {...prev, email: "Email may not be blank"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, email: ""}})
-            }
-
-            if (!emailRegex.test(draft.email)) {
-                setDraftError(prev => {return {...prev, email: "Email is invalid"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, email: ""}})
-            }
+                errors.email = "Email may not be blank"
+            } else if (!emailRegex.test(draft.email)) {
+                errors.email = "Email is invalid"
+            } 
 
             if (draft.phone.length === 0) {
-                setDraftError(prev => {return {...prev, phone: "Phone may not be blank"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, phone: ""}})
-            }
-
-            if (draft.phone.includes("+")) {
-                setDraftError(prev => {return {...prev, phone: "If you're trying to include your country code, please replace it with a 0"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, phone: ""}})
-            }
-
-            if (isNaN(Number(draft.phone))) {
-                setDraftError(prev => {return {...prev, phone: "Phone is invalid"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, phone: ""}})
-            }
-
-            if (draft.phone.length !== 10) {
-                setDraftError(prev => {return {...prev, phone: "Phone number must contain 10 digits"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, phone: ""}})
-            }
+                errors.phone = "Phone may not be blank"
+            } else if (draft.phone.includes("+")) {
+                errors.phone = "If you're trying to include your country code, please replace it with a 0"
+            } else if (isNaN(Number(draft.phone))) {
+                errors.phone = "Phone is invalid"
+            } else if (draft.phone.length !== 10) {
+                errors.phone = "Phone number must contain 10 digits"
+            } 
 
             if (draft.subject.length === 0) {
-                setDraftError(prev => {return {...prev, subject: "Subject may not be blank"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, subject: ""}})
-            }
+                errors.subject = "Subject may not be blank"
+            } 
 
             if (draft.message.length === 0) {
-                setDraftError(prev => {return {...prev, message: "Message may not be blank"}})
-                return false
-            } else {
-                setDraftError(prev => {return {...prev, message: ""}})
-            }
+                errors.message = "Message may not be blank"
+            } 
 
-            return true
+            setDraftError(errors)
+
+            if (Object.values(errors).every(error => error === "")) {
+                setDisplayConcern("confirmation")
+            }
         }
-        if (validate()) setDisplayConcern("confirmation")
+        validate()
     }
 
     return (

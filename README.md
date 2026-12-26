@@ -24,8 +24,6 @@ This part cover the user flow from accessing the nav-bar, to clicking a link-des
 ### Contact formfield
 This part cover the user flow of filling the contact formfield. It takes users into consideration who don't fill the form correctly and blocks the submittion with error messages.
 
-As of writing this, only one error message at a time is shown.
-
 ### Expanding & closing game ard (bonus)
 I'm unsure if this counts as a "user flow", even if it does, it's very small and easy to implement. It's an important feature for the project. This part cover the user flow of showing full information when the user is interested. It's saving space and cogntive load by default and offer more information when requested.
 
@@ -61,12 +59,33 @@ This tool was chosen as it can perform E2E tests when performing a git push. Wit
 
 The run-tests are currently only set to perform tests at main branch. If you want to perform tests in any other branch, you may add them to the list at .github/workflows/run-tests.yml under `branches:`
 
+## The formfield bug
+One part of this project is to get familiar with AI tools. A big reason I picked this project is because of the prevalence of a bug so that I'd have something for any LLM to fix: From the [original repository](https://github.com/MidnattLantern/haveyouplayed), the formfield only showed one error message at a time. Copilot made a suggested solution by using the [Object.values()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) method. This method can store an array of returned properties. In this case, if any error message has a string, that means at least one input field were incorrectly filled, they all have to be a blank "" to pass.
+
+The original code stil exists on the [original repository](https://github.com/MidnattLantern/haveyouplayed). The problem was that early return statements hindered other formfiled checkers to ever be reached.
+
 ## AI disclosure
-My opinion about LLM:s is that they're great as lexicons/ lookup tools. It's a supplement to learning material, forums, documentations and old-fashioned google:ing. By asking the right questions, or using your code snippet as example, Claude can teach you three new things in seconds where traditional methods would teach you two new things within a timespan between minutes to days.
+My opinion about LLM:s is that they're great as lexicons/ lookup tools. It's a supplement to learning material, forums, documentations and old-fashioned google:ing. By asking the right questions, or using your code snippet as example, Claude can teach you three new things in seconds where traditional methods would teach you two new things within a timespan between minutes to days. Copilot introduced me to [Object.values()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) for the first time.
 
 The fewer visits to web-chatbots (such as Claude, or IDE-chatbots such as Copilot), the better. This gets easier as you master something.
 
 Claude's involvement cover part of writing the .yml file to support automatic Cypess tests, and how to support different localhost ports across machines (where local machine force port 5173 and Github force port 4173).
+
+Copilot was also used to investigate why the contact form only shows one validation error at a time. The suggested fix is to validate every field into a fresh local error object, update `draftError` once, and only show the confirmation when that object contains no errors. I reviewed the suggestion against this project: the existing `IDraftError` shape and `data-cy` selectors should be preserved, and checks for the same field (such as a blank or invalid email) should still produce one relevant message rather than multiple messages.
+
+### Copilot, prompt:
+
+Suggest a solution to the bug where only one error message is shown at a time. "Steg 6. Använd AI och granska den: Använd ett AI-verktyg till minst ett moment, till exempel att generera ett testfall eller föreslå en fix."
+
+### Copilot, response:
+
+"Felet beror på att validate() returnerar false vid det första ogiltiga fältet. Därför hinner den inte kontrollera resten av formuläret.
+
+Förslaget är att samla alla fel i ett nytt IDraftError-objekt, uppdatera state en gång när alla fält har kontrollerats och bara visa bekräftelsen om objektet är tomt på fel:"
+
+(changes in ContactForm.tsx)
+
+"Behåll befintliga feltexter och data-cy-selektorer. För ett enskilt fält, som e-post, bör blankt och ogiltigt värde fortfarande ge ett relevant felmeddelande, inte två."
 
 ## Other
 
