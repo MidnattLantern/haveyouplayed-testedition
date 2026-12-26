@@ -60,13 +60,13 @@ npx cypress open
 
 (MacOS) When you quit a Cypress runtime, you might need to hit `ctrl + c` twice.
 
-When you start a Cypress runtime, a new application will open, select "E2E Testing" (already configured), pick a browser then hit "Start E2E Testing in (your browser of choice)"
+When you start a Cypress runtime, a new application will open, select "E2E Testing" (already configured), pick a browser then hit "Start E2E Testing in (your browser of choice)".
 
 ## QA tools
-This repository use ESlint and Github actions as means for a solid QA
+This repository use ESlint and Github actions as means for better Quality assurance.
 
 ### ESlint
-This tool came pre-installed when initializing React + TS bundled with Vite.
+This tool came pre-installed when initializing React + TS bundled with Vite. ESlint adds a layer of code quality control and flags code that threaten the stability of the project. Some flags don't cause immediate problems, others are critical and might crash the app right away. Without ESlint's warnings, a developer could potentially sit with a white blank window on the browser and a log in the console that isn't providing many useful clues. ESLint can prevent this with early warning signs as it analyze your code.
 
 ### Github actions
 This tool was chosen as it can perform E2E tests when performing a git push. With this secure extra layer, flawed and buggy code are significantly less likely to hit production.
